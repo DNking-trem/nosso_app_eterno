@@ -1,0 +1,160 @@
+:root {
+    --cereja: #d6001c;
+    --cereja-glow: rgba(214, 0, 28, 0.7);
+    --bg-dark: #000000;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+#particles {
+    position: fixed;
+    top: 0; left: 0;
+    z-index: -1;
+}
+
+.title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.5rem;
+    color: var(--cereja);
+    text-shadow: 0 0 10px rgba(214, 0, 28, 0.6); 
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.page {
+    display: none; 
+    min-height: 100vh;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 20px 120px 20px; 
+    box-sizing: border-box;
+    animation: fadeIn 0.5s ease;
+}
+
+.page.active { display: flex; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* HOME - DESIGN NEON CEREJA */
+.neon-heart-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 40px auto;
+    position: relative;
+    width: 320px;
+    height: 320px;
+    filter: drop-shadow(0 0 20px var(--cereja-glow));
+}
+
+.neon-outline {
+    width: 300px;
+    height: 300px;
+    background: var(--cereja);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    clip-path: path('M150 54C150 54 118 11 75 11C32 11 11 48 11 81C11 134 75 193 150 247C225 193 289 134 289 81C289 48 268 11 225 11C182 11 150 54 150 54Z');
+    animation: heartPulse 2s infinite alternate ease-in-out;
+}
+
+.photo-inner-heart {
+    width: 282px; 
+    height: 282px;
+    background: var(--bg-dark);
+    clip-path: path('M141 51C141 51 111 10 70 10C30 10 10 45 10 76C10 127 71 183 141 234C211 183 272 127 272 76C272 45 252 10 211 10C171 10 141 51 141 51Z');
+    overflow: hidden;
+}
+
+.photo-inner-heart img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* AJUSTE PARA NÃO CORTAR O ROSTO: Foca na parte de cima da foto */
+    object-position: center 15%; 
+}
+
+.subtitle { 
+    font-style: italic; 
+    opacity: 0.8; 
+    margin-top: 25px; 
+    text-align: center;
+}
+
+@keyframes heartPulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.05); }
+}
+
+/* Grid Memórias */
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    width: 100%;
+    max-width: 450px;
+}
+.photo-slot { aspect-ratio: 1; border-radius: 8px; overflow: hidden; border: 1px solid var(--cereja-glow); }
+.photo-slot img { width: 100%; height: 100%; object-fit: cover; }
+
+/* CONTADOR */
+.counter-container { display: flex; flex-direction: column; align-items: center; }
+
+.symbol-top {
+    width: 110px;
+    margin-bottom: 5px;
+    filter: drop-shadow(0 0 10px var(--cereja-glow));
+    animation: heartBeat 2.5s infinite ease-in-out;
+}
+
+@keyframes heartBeat {
+    0%, 30%, 100% { transform: scale(1); }
+    15% { transform: scale(1.12); }
+    45% { transform: scale(1.06); }
+}
+
+.timer-intro { 
+    font-size: 0.95rem; 
+    opacity: 0.8; 
+    margin-bottom: 25px; 
+    letter-spacing: 3px; 
+}
+
+.timer-grid { display: flex; gap: 12px; }
+.timer-item { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+
+.timer-card {
+    background: linear-gradient(145deg, #0a0a0a, #1a1a1a);
+    min-width: 75px;
+    height: 90px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    border: 1px solid var(--cereja-glow);
+}
+.timer-card span { font-size: 2.4rem; font-weight: 600; color: white; }
+
+.timer-label { font-family: 'Great Vibes', cursive; font-size: 1.5rem; color: var(--cereja); }
+
+.date-start { margin-top: 45px; font-size: 0.9rem; opacity: 0.5; }
+
+/* Menu Navegação */
+.bottom-nav {
+    position: fixed; bottom: 0; width: 100%; height: 75px;
+    background: rgba(5, 5, 5, 0.95); border-top: 1px solid var(--cereja-glow);
+    display: flex; justify-content: space-around; align-items: center;
+    z-index: 100;
+}
+.nav-item { font-size: 1.6rem; cursor: pointer; transition: 0.3s; filter: grayscale(1) brightness(10); opacity: 0.5; }
+.nav-item.active { opacity: 1; transform: scale(1.3); filter: grayscale(0) sepia(1) saturate(20) hue-rotate(-50deg) brightness(0.9); }

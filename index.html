@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosso Tempo - Eterno</title>
+    
+    <!-- Configurações para modo App -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Nosso App">
+    
+    <!-- DEFINE O ÍCONE DO APLICATIVO -->
+    <link rel="apple-touch-icon" href="meu-icone.jpeg">
+    <link rel="icon" type="image/jpeg" href="meu-icone.jpeg">
+
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <canvas id="particles"></canvas>
+
+    <!-- PÁGINA HOME -->
+    <section id="home" class="page active">
+        <h1 class="title">Nosso App</h1>
+        
+        <div class="neon-heart-container">
+            <div class="neon-outline">
+                <div class="photo-inner-heart">
+                    <!-- A foto principal dentro do site continua a mesma -->
+                    <img src="foto-principal.jpeg" alt="Nós">
+                </div>
+            </div>
+        </div>
+
+        <p class="subtitle">Feito com amor para nós.</p>
+    </section>
+
+    <!-- PÁGINA MEMÓRIAS -->
+    <section id="memorias" class="page">
+        <h1 class="title">Nossas Memórias</h1>
+        <div class="photo-grid">
+            <!-- As 18 fotos da galeria em formato .jpeg -->
+            <div class="photo-slot"><img src="foto1.jpeg"></div>
+            <div class="photo-slot"><img src="foto2.jpeg"></div>
+            <div class="photo-slot"><img src="foto3.jpeg"></div>
+            <div class="photo-slot"><img src="foto4.jpeg"></div>
+            <div class="photo-slot"><img src="foto5.jpeg"></div>
+            <div class="photo-slot"><img src="foto6.jpeg"></div>
+            <div class="photo-slot"><img src="foto7.jpeg"></div>
+            <div class="photo-slot"><img src="foto8.jpeg"></div>
+            <div class="photo-slot"><img src="foto9.jpeg"></div>
+            <div class="photo-slot"><img src="foto10.jpeg"></div>
+            <div class="photo-slot"><img src="foto11.jpeg"></div>
+            <div class="photo-slot"><img src="foto12.jpeg"></div>
+            <div class="photo-slot"><img src="foto13.jpeg"></div>
+            <div class="photo-slot"><img src="foto14.jpeg"></div>
+            <div class="photo-slot"><img src="foto15.jpeg"></div>
+            <div class="photo-slot"><img src="foto16.jpeg"></div>
+            <div class="photo-slot"><img src="foto17.jpeg"></div>
+            <div class="photo-slot"><img src="foto18.jpeg"></div>
+        </div>
+    </section>
+
+    <!-- PÁGINA CONTADOR -->
+    <section id="contador" class="page">
+        <h1 class="title">Nosso Tempo</h1>
+        <div class="counter-container">
+            <div class="symbol-top">
+                <svg viewBox="0 0 100 50" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M30 15C15 15 15 35 30 35C40 35 45 30 50 25C55 20 60 15 70 15C85 15 85 35 70 35C55 35 50 25 50 25" fill="none" stroke="#d6001c" stroke-width="4" stroke-linecap="round" style="filter: drop-shadow(0 0 5px #d6001c);"/>
+                </svg>
+            </div>
+            <p class="timer-intro">ESTAMOS JUNTOS HÁ</p>
+            <div class="timer-grid">
+                <div class="timer-item">
+                    <div class="timer-card"><span id="days-number">000</span></div>
+                    <span class="timer-label">dias</span>
+                </div>
+                <div class="timer-item">
+                    <div class="timer-card"><span id="hours-number">00</span></div>
+                    <span class="timer-label">horas</span>
+                </div>
+                <div class="timer-item">
+                    <div class="timer-card"><span id="minutes-number">00</span></div>
+                    <span class="timer-label">min</span>
+                </div>
+                <div class="timer-item">
+                    <div class="timer-card"><span id="seconds-number">00</span></div>
+                    <span class="timer-label">seg</span>
+                </div>
+            </div>
+            <p class="date-start">Desde 14 de Novembro de 2024</p>
+        </div>
+    </section>
+
+    <nav class="bottom-nav">
+        <div class="nav-item active" onclick="showPage('home')">🏠</div>
+        <div class="nav-item" onclick="showPage('memorias')">🧩</div>
+        <div class="nav-item" onclick="showPage('contador')">❤️</div>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>
